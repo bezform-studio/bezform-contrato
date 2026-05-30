@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrato de Prestação de Serviços — Bezform Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --noir: #0C0C0C;
+      --marfim: #F0EDE8;
+      --cobre: #B07D52;
+      --nevoa: #6B6762;
+      --borda: #2A2A2A;
+      --surface: #161616;
+    }
+
+    body {
+      background: var(--noir);
+      color: var(--marfim);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 2.5rem;
+      border-bottom: 0.5px solid var(--borda);
+      margin-bottom: 2.5rem;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 10px;
+      color: var(--marfim);
+    }
+
+    .brand span { color: var(--nevoa); font-weight: 400; }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 5px;
+      color: var(--nevoa);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .cobre-line {
+      width: 48px;
+      height: 1.5px;
+      background: var(--cobre);
+      margin: 1.2rem auto;
+    }
+
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--nevoa);
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .step { flex: 1; text-align: center; }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--borda);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--nevoa);
+      transition: all 0.3s;
+    }
+
+    .step.active .step-dot { background: var(--marfim); border-color: var(--marfim); color: var(--noir); }
+    .step.done .step-dot { background: var(--cobre); border-color: var(--cobre); color: var(--marfim); }
+
+    .step-label {
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      color: var(--nevoa);
+      text-transform: uppercase;
+    }
+
+    .step.active .step-label { color: var(--marfim); }
+    .step.done .step-label { color: var(--cobre); }
+
+    .step-line {
+      flex: 0 0 40px;
+      height: 0.5px;
+      background: var(--borda);
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cobre);
+      margin-bottom: 1.2rem;
+    }
+
+    .field { margin-bottom: 1.2rem; }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--nevoa);
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--borda);
+      padding: 10px 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--marfim);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus { border-bottom-color: var(--marfim); }
+    .field input::placeholder { color: var(--borda); }
+
+    .divider {
+      height: 0.5px;
+      background: var(--borda);
+      margin: 2rem 0;
+    }
+
+    .contract-wrap { position: relative; }
+
+    .contract-box {
+      background: var(--surface);
+      border: 0.5px solid var(--borda);
+      border-radius: 4px;
+      padding: 1.5rem;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: var(--nevoa);
+      scroll-behavior: smooth;
+    }
+
+    .contract-box::-webkit-scrollbar { width: 4px; }
+    .contract-box::-webkit-scrollbar-track { background: transparent; }
+    .contract-box::-webkit-scrollbar-thumb { background: var(--borda); border-radius: 2px; }
+
+    .contract-box h4 {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--marfim);
+      margin: 1.4rem 0 0.5rem;
+    }
+
+    .contract-box h4:first-child { margin-top: 0; }
+    .contract-box p { margin-bottom: 0.5rem; }
+
+    .fade-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(transparent, var(--surface));
+      border-radius: 0 0 4px 4px;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .scroll-hint {
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: var(--nevoa);
+      margin-top: 8px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .scroll-hint.done { color: var(--cobre); }
+
+    .check-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin: 1.5rem 0;
+      cursor: pointer;
+      opacity: 0.3;
+      transition: opacity 0.3s;
+    }
+
+    .check-row.enabled { opacity: 1; }
+
+    .check-row input[type=checkbox] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--cobre);
+      cursor: pointer;
+    }
+
+    .check-row p { font-size: 0.82rem; line-height: 1.7; color: var(--nevoa); }
+    .check-row strong { color: var(--marfim); font-weight: 500; }
+
+    .btn-assinar {
+      width: 100%;
+      padding: 16px;
+      background: var(--marfim);
+      color: var(--noir);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-assinar:disabled { opacity: 0.2; cursor: not-allowed; }
+    .btn-assinar:hover:not(:disabled) { background: var(--cobre); color: var(--marfim); }
+
+    #success-view {
+      display: none;
+      text-align: center;
+      padding: 3rem 0;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border: 1.5px solid var(--cobre);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+
+    .success-icon svg { width: 28px; height: 28px; stroke: var(--cobre); stroke-width: 1.5; fill: none; }
+
+    .success h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--marfim);
+      margin-bottom: 0.8rem;
+    }
+
+    .success p { font-size: 0.88rem; color: var(--nevoa); line-height: 1.8; max-width: 400px; margin: 0 auto; }
+
+    .stamp {
+      display: inline-block;
+      border: 1px solid var(--marfim);
+      padding: 8px 28px;
+      margin-top: 2rem;
+      font-size: 0.65rem;
+      letter-spacing: 5px;
+      color: var(--marfim);
+      text-transform: uppercase;
+    }
+
+    .record {
+      background: var(--surface);
+      border: 0.5px solid var(--borda);
+      border-radius: 4px;
+      padding: 1.2rem 1.5rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .record-title { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--nevoa); margin-bottom: 1rem; }
+
+    .record-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 0.5px solid var(--borda);
+      font-size: 0.8rem;
+    }
+
+    .record-row:last-child { border: none; }
+    .record-row .key { color: var(--nevoa); }
+    .record-row .val { color: var(--marfim); font-weight: 500; }
+    .record-row .val.ok { color: var(--cobre); }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 0.5px solid var(--borda);
+    }
+
+    footer p { font-size: 0.7rem; color: var(--nevoa); letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">BEZFORM <span>STUDIO</span></div>
+      <div class="brand-sub">Identidade Visual &amp; Branding</div>
+      <div class="cobre-line"></div>
+      <div class="tagline">onde identidade ganha forma</div>
+    </header>
+
+    <div id="form-view">
+      <div class="steps">
+        <div class="step active" id="step1">
+          <div class="step-dot">1</div>
+          <div class="step-label">Dados</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step2">
+          <div class="step-dot">2</div>
+          <div class="step-label">Contrato</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step3">
+          <div class="step-dot">3</div>
+          <div class="step-label">Assinatura</div>
+        </div>
+      </div>
+
+      <p class="section-label">Seus dados</p>
+      <div class="field">
+        <label>Nome completo</label>
+        <input type="text" id="nome" placeholder="Como consta no seu documento" oninput="check()">
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" id="email" placeholder="seu@email.com" oninput="check()">
+      </div>
+      <div class="field">
+        <label>CPF</label>
+        <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this);check()">
+      </div>
+      <div class="field">
+        <label>Endereço</label>
+        <input type="text" id="endereco" placeholder="Rua, número, complemento" oninput="check()">
+      </div>
+      <div class="field" style="display:flex;gap:1rem">
+        <div style="flex:1">
+          <label>Cidade</label>
+          <input type="text" id="cidade" placeholder="Sua cidade" oninput="check()">
+        </div>
+        <div style="flex:0 0 80px">
+          <label>Estado</label>
+          <input type="text" id="estado" placeholder="MG" maxlength="2" oninput="this.value=this.value.toUpperCase();check()">
+        </div>
+      </div>
+      <div class="field">
+        <label>CEP</label>
+        <input type="text" id="cep" placeholder="00000-000" maxlength="9" oninput="maskCEP(this);check()">
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="section-label">Leia o contrato completo</p>
+      <div class="contract-wrap">
+        <div class="contract-box" id="cbox" onscroll="onScroll()">
+          <h4>1. Identificação das partes</h4>
+          <p>CONTRATADA: Bezform Studio, pessoa jurídica de direito privado, inscrita no CNPJ sob o n.º 66.944.374/0001-73, com sede na Avenida Senhor dos Passos, 2021, Juiz de Fora, Estado de Minas Gerais.</p>
+          <p>CONTRATANTE: identificado pelos dados preenchidos neste formulário digital, cujas informações possuem validade de assinatura eletrônica nos termos da legislação vigente.</p>
+
+          <h4>2. Objeto do contrato</h4>
+          <p>O presente contrato tem por objeto a prestação de serviços de design, identidade visual e comunicação visual pela CONTRATADA, conforme escopo definido em briefing e proposta comercial acordados entre as partes antes do início da execução.</p>
+
+          <h4>3. Prazo de execução</h4>
+          <p>O prazo de execução será definido em proposta comercial. O prazo inicia-se após confirmação do pagamento da primeira parcela e recebimento completo do briefing e materiais necessários.</p>
+
+          <h4>4. Valor e condições de pagamento</h4>
+          <p>O valor e condições de pagamento serão definidos em proposta comercial, que é parte integrante deste contrato. Em caso de atraso, incidirão multa de 2%, juros de 1% ao mês e correção pelo IPCA. Inadimplência superior a 15 dias autoriza a suspensão dos serviços e retenção dos arquivos.</p>
+
+          <h4>5. Direitos autorais e propriedade intelectual</h4>
+          <p>Os direitos patrimoniais sobre o material criado serão transferidos ao CONTRATANTE somente após quitação integral dos valores contratados. A CONTRATADA reserva o direito de divulgar os trabalhos em seu portfólio e redes sociais, salvo proibição formal por escrito.</p>
+
+          <h4>6. Responsabilidades das partes</h4>
+          <p>A CONTRATADA se compromete a executar os serviços com qualidade e dentro dos prazos acordados. O CONTRATANTE se compromete a fornecer materiais, feedbacks e efetuar os pagamentos nas datas acordadas.</p>
+
+          <h4>7. Alterações de escopo</h4>
+          <p>Alterações no escopo original deverão ser formalizadas por escrito e poderão implicar revisão de prazo e valor mediante aditivo contratual.</p>
+
+          <h4>8. Confidencialidade</h4>
+          <p>As partes se comprometem a manter sigilo sobre informações confidenciais trocadas no âmbito deste contrato por 2 (dois) anos após o encerramento.</p>
+
+          <h4>9. Rescisão contratual</h4>
+          <p>Rescisão mediante notificação formal com antecedência mínima de 15 dias. Em caso de rescisão por iniciativa do CONTRATANTE, são devidos os valores proporcionais aos serviços já executados, acrescidos de multa compensatória de 30% (trinta por cento) sobre o valor total do contrato.</p>
+
+          <h4>10. Foro e legislação aplicável</h4>
+          <p>Fica eleito o foro da comarca de domicílio da CONTRATADA para dirimir quaisquer litígios decorrentes deste contrato, regendo-se pelas leis da República Federativa do Brasil.</p>
+        </div>
+        <div class="fade-overlay" id="fade"></div>
+      </div>
+      <p class="scroll-hint" id="hint">↓ role para ler o contrato completo</p>
+
+      <div class="divider"></div>
+
+      <p class="section-label">Assinatura eletrônica</p>
+      <label class="check-row" id="check-row" for="aceito">
+        <input type="checkbox" id="aceito" disabled onchange="check()">
+        <p><strong>Li e aceito integralmente os termos e condições</strong> do Contrato de Prestação de Serviços do Bezform Studio. Declaro que as informações fornecidas são verdadeiras e que esta aceitação possui validade jurídica de assinatura eletrônica.</p>
+      </label>
+
+      <form id="contract-form" action="https://formspree.io/f/xbdbbwjo" method="POST" style="display:none">
+        <input type="hidden" name="nome" id="f-nome">
+        <input type="hidden" name="email" id="f-email">
+        <input type="hidden" name="cpf" id="f-cpf">
+        <input type="hidden" name="endereco" id="f-endereco">
+        <input type="hidden" name="cidade" id="f-cidade">
+        <input type="hidden" name="estado" id="f-estado">
+        <input type="hidden" name="cep" id="f-cep">
+        <input type="hidden" name="data_assinatura" id="f-data">
+        <input type="hidden" name="_subject" value="✅ Novo contrato assinado — Bezform Studio">
+      </form>
+
+      <button class="btn-assinar" id="btn-assinar" disabled onclick="assinar()">
+        Assinar contrato
+      </button>
+    </div>
+
+    <div id="success-view">
+      <div class="success">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Contrato assinado.</h2>
+        <p>Suas informações foram registradas com sucesso. Em breve a equipe Bezform Studio entrará em contato para dar início ao seu projeto.</p>
+        <div class="stamp">Bezform Studio</div>
+        <div class="record">
+          <p class="record-title">Registro da assinatura</p>
+          <div class="record-row"><span class="key">Nome</span><span class="val" id="r-nome"></span></div>
+          <div class="record-row"><span class="key">E-mail</span><span class="val" id="r-email"></span></div>
+          <div class="record-row"><span class="key">CPF</span><span class="val" id="r-cpf"></span></div>
+          <div class="record-row"><span class="key">Endereço</span><span class="val" id="r-endereco"></span></div>
+          <div class="record-row"><span class="key">Cidade / Estado</span><span class="val" id="r-cidade"></span></div>
+          <div class="record-row"><span class="key">Data e hora</span><span class="val" id="r-data"></span></div>
+          <div class="record-row"><span class="key">Status</span><span class="val ok">✓ Assinado eletronicamente</span></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Bezform Studio &nbsp;·&nbsp; CNPJ 66.944.374/0001-73 &nbsp;·&nbsp; Juiz de Fora, MG</p>
+      <p style="margin-top:6px">comercialjonasbezerra@gmail.com &nbsp;·&nbsp; (32) 99177-9522 &nbsp;·&nbsp; @bezform</p>
+    </footer>
+  </div>
+
+  <script>
+    let scrolled = false;
+
+    function maskCPF(el) {
+      let v = el.value.replace(/\D/g, '');
+      if (v.length > 3) v = v.slice(0,3) + '.' + v.slice(3);
+      if (v.length > 7) v = v.slice(0,7) + '.' + v.slice(7);
+      if (v.length > 11) v = v.slice(0,11) + '-' + v.slice(11);
+      el.value = v.slice(0,14);
+    }
+
+    function maskCEP(el) {
+      let v = el.value.replace(/\D/g, '');
+      if (v.length > 5) v = v.slice(0,5) + '-' + v.slice(5);
+      el.value = v.slice(0,9);
+    }
+
+    function onScroll() {
+      const el = document.getElementById('cbox');
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 10) {
+        scrolled = true;
+        document.getElementById('aceito').disabled = false;
+        document.getElementById('check-row').classList.add('enabled');
+        document.getElementById('fade').style.opacity = '0';
+        document.getElementById('hint').textContent = '✓ Contrato lido';
+        document.getElementById('hint').classList.add('done');
+        document.getElementById('step2').classList.add('done');
+        document.getElementById('step3').classList.add('active');
+        check();
+      }
+    }
+
+    function check() {
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const cpf = document.getElementById('cpf').value.trim();
+      const endereco = document.getElementById('endereco').value.trim();
+      const cidade = document.getElementById('cidade').value.trim();
+      const estado = document.getElementById('estado').value.trim();
+      const cep = document.getElementById('cep').value.trim();
+      const aceito = document.getElementById('aceito').checked;
+      const valid = nome.length > 3 && email.includes('@') && cpf.length === 14 && endereco.length > 3 && cidade.length > 1 && estado.length === 2 && cep.length === 9 && aceito && scrolled;
+      document.getElementById('btn-assinar').disabled = !valid;
+      if (nome.length > 3 && email.includes('@') && cpf.length === 14)
+        document.getElementById('step1').classList.add('done');
+    }
+
+    function assinar() {
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const cpf = document.getElementById('cpf').value.trim();
+      const now = new Date();
+      const data = now.toLocaleDateString('pt-BR') + ' às ' + now.toLocaleTimeString('pt-BR');
+
+      document.getElementById('f-nome').value = nome;
+      document.getElementById('f-email').value = email;
+      document.getElementById('f-cpf').value = cpf;
+      document.getElementById('f-endereco').value = document.getElementById('endereco').value.trim();
+      document.getElementById('f-cidade').value = document.getElementById('cidade').value.trim();
+      document.getElementById('f-estado').value = document.getElementById('estado').value.trim();
+      document.getElementById('f-cep').value = document.getElementById('cep').value.trim();
+      document.getElementById('f-data').value = data;
+
+      const form = document.getElementById('contract-form');
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+
+      document.getElementById('r-nome').textContent = nome;
+      document.getElementById('r-email').textContent = email;
+      document.getElementById('r-cpf').textContent = cpf;
+      document.getElementById('r-endereco').textContent = document.getElementById('endereco').value.trim();
+      document.getElementById('r-cidade').textContent = document.getElementById('cidade').value.trim() + ' / ' + document.getElementById('estado').value.trim();
+      document.getElementById('r-data').textContent = data;
+
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('success-view').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
